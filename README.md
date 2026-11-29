@@ -84,5 +84,5 @@ This section will contain the serial and parallel workload implementations, perf
 
 **Muhammad Burhan Raza**  
 **Roll Number:** F23-0703  
-**BSCS-6A**  
+**BSCS-7A**  
 FAST National University of Computer and Emerging Sciences
