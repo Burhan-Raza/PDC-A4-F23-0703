@@ -89,7 +89,35 @@ def plot_efficiency():
     plt.savefig("figures/efficiency.png")
     plt.close()
 
+def plot_overhead():
+    data = load_metrics()
+
+    for n in sorted(data["n"].unique()):
+        subset = data[data["n"] == n]
+
+        plt.plot(
+            subset["p"],
+            subset["Overhead"],
+            marker="o",
+            label=f"n = {int(n):,}"
+        )
+
+    plt.axhline(y=0, linestyle="--", label="Zero Overhead")
+
+    plt.xlabel("Number of Processes")
+    plt.ylabel("Total Overhead (seconds)")
+    plt.title("Total Overhead vs Number of Processes")
+    plt.xticks([1, 2, 4, 8])
+    plt.legend()
+    plt.grid(True)
+
+    plt.savefig("figures/overhead.png")
+    plt.close()
+
+    print("Overhead graph saved.")    
+
 if __name__ == "__main__":
     plot_execution_time()
     plot_speedup()
     plot_efficiency()
+    plot_overhead()
