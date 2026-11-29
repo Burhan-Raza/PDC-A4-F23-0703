@@ -1,4 +1,4 @@
-
+import os
 import csv
 import statistics
 from collections import defaultdict
@@ -100,3 +100,41 @@ def add_serial_fraction():
         row["Serial_Fraction"] = calculate_serial_fraction(speedup, p)
 
     return metrics
+
+def save_metrics():
+    metrics = add_serial_fraction()
+
+    os.makedirs("results", exist_ok=True)
+
+    with open("results/metrics.csv", "w", newline="") as file:
+        fieldnames = [
+            "n", "p", "T_S", "T_P",
+            "Speedup", "Efficiency",
+            "Cost", "Overhead", "Serial_Fraction"
+        ]
+
+        writer = csv.DictWriter(file, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(metrics)
+
+    print("\nPerformance Metrics")
+    print("-" * 90)
+
+    for row in metrics:
+        fraction = row["Serial_Fraction"]
+
+        if fraction is None:
+            fraction_text = "N/A"
+        else:
+            fraction_text = f"{fraction:.4f}"
+
+        print(
+            f"n={row['n']}, p={row['p']}, "
+            f"Speedup={row['Speedup']:.3f}, "
+            f"Efficiency={row['Efficiency']:.3f}, "
+            f"Cost={row['Cost']:.3f}, "
+            f"Overhead={row['Overhead']:.3f}, "
+            f"Serial Fraction={fraction_text}"
+        )
+
+    print("\nMetrics saved to results/metrics.csv")
