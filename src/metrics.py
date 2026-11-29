@@ -33,3 +33,32 @@ def read_timings():
         parallel_medians[key] = statistics.median(times)
 
     return serial_medians, parallel_medians
+def calculate_speedup(ts, tp):
+    return ts / tp
+
+
+def calculate_efficiency(speedup, p):
+    return speedup / p
+
+
+def calculate_basic_metrics():
+    serial_times, parallel_times = read_timings()
+
+    metrics = []
+
+    for (n, p), tp in parallel_times.items():
+        ts = serial_times[n]
+
+        speedup = calculate_speedup(ts, tp)
+        efficiency = calculate_efficiency(speedup, p)
+
+        metrics.append({
+            "n": n,
+            "p": p,
+            "T_S": ts,
+            "T_P": tp,
+            "Speedup": speedup,
+            "Efficiency": efficiency
+        })
+
+    return metrics
