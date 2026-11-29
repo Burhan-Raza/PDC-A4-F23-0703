@@ -82,3 +82,21 @@ def calculate_extended_metrics():
         row["Overhead"] = calculate_overhead(ts, tp, p)
 
     return metrics
+
+def calculate_serial_fraction(speedup, p):
+    if p == 1:
+        return None
+
+    return (1 / speedup - 1 / p) / (1 - 1 / p)
+
+
+def add_serial_fraction():
+    metrics = calculate_extended_metrics()
+
+    for row in metrics:
+        speedup = row["Speedup"]
+        p = row["p"]
+
+        row["Serial_Fraction"] = calculate_serial_fraction(speedup, p)
+
+    return metrics
