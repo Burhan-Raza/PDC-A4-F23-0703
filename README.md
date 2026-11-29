@@ -4,7 +4,7 @@
 **Course:** Parallel and Distributed Computing (PDC)  
 **Student Name:** Muhammad Burhan Raza  
 **Roll Number:** F23-0703  
-**Section:** BSCS-6A  
+**Section:** BSCS-7A  
 **University:** FAST National University of Computer and Emerging Sciences
 
 ## Assignment Overview
