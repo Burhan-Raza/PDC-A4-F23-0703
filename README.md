@@ -144,11 +144,155 @@ mpirun -np 4 "mpi/Question 2/program2C"
 
 All three programs use MPI collective communication operations to distribute data, perform parallel computations, and collect results.
 
-## Q3: Parallel Performance Analyzer
+# Question 3: Parallel Performance Analyzer
 
-**Status:** Pending
+## 1. Project Overview
 
-This section will contain the serial and parallel workload implementations, performance metrics, timing results, and graphs.
+This project analyzes the performance of a parallel program using Python multiprocessing.
+
+The selected workload is **Option 1: Sum of N Numbers**.
+
+The program calculates the sum of numbers from 1 to N using:
+- Serial execution
+- Parallel execution using Python multiprocessing
+
+The purpose is to compare execution time and evaluate parallel performance using different problem sizes and process counts.
+
+## 2. Workload Configuration
+
+The following problem sizes and process counts were used:
+
+| Parameter | Values |
+|---|---|
+| Workload | Sum of N Numbers |
+| Problem Sizes (N) | 1,000,000; 10,000,000; 100,000,000 |
+| Process Counts | 1, 2, 4, 8 |
+| Repetitions | 5 |
+| Timing Method | `time.perf_counter()` |
+| Final Measurement | Median execution time |
+
+## 3. Project Structure
+
+```text
+PDC-A4-F23-0703/
+│
+├── src/
+│   ├── main.py
+│   ├── metrics.py
+│   └── plot.py
+│
+├── results/
+│   ├── raw_timings.csv
+│   └── metrics.csv
+│
+├── figures/
+│   ├── execution_time.png
+│   ├── speedup.png
+│   ├── efficiency.png
+│   ├── overhead.png
+│   └── performance_dashboard.png
+│
+├── README.md
+├── requirements.txt
+└── .gitignore
+```
+
+## 4. Installation and Execution
+
+### Install Dependencies
+
+On Ubuntu/Linux:
+
+```bash
+sudo apt update
+sudo apt install python3-pandas python3-matplotlib -y
+```
+
+### Run the Programs
+
+Generate raw timing measurements:
+
+```bash
+python3 src/main.py
+```
+
+Generate performance metrics:
+
+```bash
+python3 -c "from src.metrics import save_metrics; save_metrics()"
+```
+
+Generate performance graphs:
+
+```bash
+python3 src/plot.py
+```
+
+## 5. Performance Metrics
+
+The metrics module calculates the following values:
+
+| Metric | Formula |
+|---|---|
+| Speedup | S = T_S / T_P |
+| Efficiency | E = S / p |
+| Cost | C = p × T_P |
+| Total Overhead | T_o = p × T_P − T_S |
+| Serial Fraction | f = (1/S − 1/p) / (1 − 1/p) |
+
+The serial fraction is undefined for p = 1, so it is reported as N/A.
+
+## 6. Experimental Results
+
+The following table contains median execution times in seconds.
+
+| Problem Size | Serial Time | P=1 | P=2 | P=4 | P=8 |
+|---|---:|---:|---:|---:|---:|
+| 1,000,000 | 0.014083 | 0.022683 | 0.017949 | 0.017961 | 0.025845 |
+| 10,000,000 | 0.157702 | 0.134676 | 0.081137 | 0.073391 | 0.076813 |
+| 100,000,000 | 1.377734 | 1.046888 | 0.583257 | 0.431934 | 0.333353 |
+
+*Note: Results are measured on the current system and may vary on other machines.*
+
+## 7. Performance Graphs
+
+### Execution Time
+
+![Execution Time](figures/execution_time.png)
+
+### Speedup
+
+![Speedup](figures/speedup.png)
+
+### Efficiency
+
+![Efficiency](figures/efficiency.png)
+
+### Total Overhead
+
+![Overhead](figures/overhead.png)
+
+### Combined Performance Dashboard
+
+![Performance Dashboard](figures/performance_dashboard.png)
+
+## 8. Performance Analysis
+
+The experimental results show that problem size has an important effect on parallel performance. Three problem sizes were tested: 1 million, 10 million, and 100 million numbers. Each configuration was executed five times, and the median execution time was used to reduce the effect of timing variations.
+
+For the smallest problem size of 1 million numbers, parallel execution does not provide a consistent improvement. The execution time with 8 processes is higher than the serial execution time. This happens because creating processes, distributing work, and collecting results introduces additional overhead. For small workloads, this overhead can be greater than the benefit of parallel processing.
+
+For 10 million numbers, parallel execution performs better. The best measured execution time is approximately 0.073 seconds with 4 processes. Increasing the process count to 8 does not improve performance further. This indicates that adding more processes does not always result in faster execution.
+
+For the largest problem size of 100 million numbers, performance improves as the process count increases. The execution time decreases from approximately 1.047 seconds with 1 process to 0.333 seconds with 8 processes. The measured speedup with 8 processes is approximately 4.13.
+
+Efficiency also changes with problem size and process count. Higher process counts can reduce efficiency because communication, process management, and workload distribution require additional time. Negative overhead values can occur when the measured parallel execution cost is lower than the serial baseline.
+
+Overall, the results demonstrate that parallel processing is more beneficial for larger workloads. However, scalability is limited by process-management overhead and the available computing resources. The best process count depends on the workload size and the system being used.
+
+## 9. Conclusion
+
+The project demonstrates how Python multiprocessing can improve the execution time of large computational workloads. It also shows that parallel performance depends on workload size, process count, execution overhead, and system resources. More processes do not always guarantee better performance.
 
 ## Technologies Used
 
