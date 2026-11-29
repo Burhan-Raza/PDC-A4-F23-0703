@@ -33,6 +33,63 @@ def plot_execution_time():
 
     print("Execution time graph saved.")
 
+def plot_speedup():
+    data = load_metrics()
+
+    for n in sorted(data["n"].unique()):
+        subset = data[data["n"] == n]
+
+        plt.plot(
+            subset["p"],
+            subset["Speedup"],
+            marker="o",
+            label=f"n = {int(n):,}"
+        )
+
+    plt.plot(
+        [1, 2, 4, 8],
+        [1, 2, 4, 8],
+        "--",
+        label="Ideal Speedup"
+    )
+
+    plt.xlabel("Number of Processes")
+    plt.ylabel("Speedup")
+    plt.title("Speedup vs Number of Processes")
+    plt.xticks([1, 2, 4, 8])
+    plt.legend()
+    plt.grid(True)
+
+    plt.savefig("figures/speedup.png")
+    plt.close()
+
+    print("Speedup graph saved.")
+
+
+def plot_efficiency():
+    data = load_metrics()
+
+    for n in sorted(data["n"].unique()):
+        subset = data[data["n"] == n]
+
+        plt.plot(
+            subset["p"],
+            subset["Efficiency"],
+            marker="o",
+            label=f"n = {int(n):,}"
+        )
+
+    plt.xlabel("Number of Processes")
+    plt.ylabel("Efficiency")
+    plt.title("Efficiency vs Number of Processes")
+    plt.xticks([1, 2, 4, 8])
+    plt.legend()
+    plt.grid(True)
+
+    plt.savefig("figures/efficiency.png")
+    plt.close()
 
 if __name__ == "__main__":
     plot_execution_time()
+    plot_speedup()
+    plot_efficiency()
