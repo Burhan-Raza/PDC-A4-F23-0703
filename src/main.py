@@ -25,12 +25,7 @@ def parallel_sum(n, p):
 
     for i in range(p):
         start = i * chunk + 1
-
-        if i == p - 1:
-            end = n
-        else:
-            end = (i + 1) * chunk
-
+        end = n if i == p - 1 else (i + 1) * chunk
         tasks.append((start, end))
 
     with multiprocessing.Pool(p) as pool:
@@ -49,12 +44,20 @@ def main():
         for n in SIZES:
             print(f"\nProblem size: {n}")
 
-            start = time.perf_counter()
-            result = serial_sum(n)
-            serial_time = time.perf_counter() - start
+            serial_times = []
 
-            print(f"Serial result: {result}")
-            print(f"Serial time: {serial_time:.6f} seconds")
+            for run in range(1, RUNS + 1):
+                start = time.perf_counter()
+                result = serial_sum(n)
+                elapsed = time.perf_counter() - start
+
+                serial_times.append(elapsed)
+
+                writer.writerow(["serial_sum", n, 1, run, elapsed])
+
+            serial_median = statistics.median(serial_times)
+
+            print(f"Serial median: {serial_median:.6f} seconds")
 
             for p in PROCESSES:
                 times = []
@@ -69,13 +72,7 @@ def main():
 
                     times.append(elapsed)
 
-                    writer.writerow([
-                        "sum",
-                        n,
-                        p,
-                        run,
-                        elapsed
-                    ])
+                    writer.writerow(["parallel_sum", n, p, run, elapsed])
 
                 median_time = statistics.median(times)
 
