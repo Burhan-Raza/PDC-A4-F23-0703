@@ -116,8 +116,47 @@ def plot_overhead():
 
     print("Overhead graph saved.")    
 
+def plot_dashboard():
+    data = load_metrics()
+
+    fig, axes = plt.subplots(2, 2, figsize=(14, 10))
+
+    metrics = [
+        ("T_P", "Execution Time", "Time (seconds)"),
+        ("Speedup", "Speedup", "Speedup"),
+        ("Efficiency", "Efficiency", "Efficiency"),
+        ("Overhead", "Total Overhead", "Overhead (seconds)")
+    ]
+
+    for ax, (column, title, ylabel) in zip(axes.flatten(), metrics):
+        for n in sorted(data["n"].unique()):
+            subset = data[data["n"] == n]
+
+            ax.plot(
+                subset["p"],
+                subset[column],
+                marker="o",
+                label=f"n = {int(n):,}"
+            )
+
+        ax.set_title(title)
+        ax.set_xlabel("Number of Processes")
+        ax.set_ylabel(ylabel)
+        ax.set_xticks([1, 2, 4, 8])
+        ax.grid(True)
+        ax.legend()
+
+    plt.suptitle("Parallel Performance Dashboard")
+    plt.tight_layout()
+
+    plt.savefig("figures/performance_dashboard.png")
+    plt.close()
+
+    print("Combined dashboard saved.")
+
 if __name__ == "__main__":
     plot_execution_time()
     plot_speedup()
     plot_efficiency()
     plot_overhead()
+    plot_dashboard()
