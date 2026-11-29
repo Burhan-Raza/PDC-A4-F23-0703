@@ -62,3 +62,23 @@ def calculate_basic_metrics():
         })
 
     return metrics
+def calculate_cost(tp, p):
+    return p * tp
+
+
+def calculate_overhead(ts, tp, p):
+    return (p * tp) - ts
+
+
+def calculate_extended_metrics():
+    metrics = calculate_basic_metrics()
+
+    for row in metrics:
+        ts = row["T_S"]
+        tp = row["T_P"]
+        p = row["p"]
+
+        row["Cost"] = calculate_cost(tp, p)
+        row["Overhead"] = calculate_overhead(ts, tp, p)
+
+    return metrics
